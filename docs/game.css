@@ -122,3 +122,10 @@ footer{padding:4px 0 5px;font-size:.62rem}
 .inventory li:hover:after{opacity:1}
 .equipment>div{display:flex;justify-content:space-between;gap:12px}
 .equipment span{font-weight:700;color:#c5aa72}
+
+/* Crafting, gathering, merchant and achievement panels */
+.inventory li{list-style:disc}
+.system-card button:disabled{opacity:.48;cursor:not-allowed}
+.system-card button:not(:disabled):hover{border-color:#e8c477;background:#4b3e2a}
+#craftingContent .system-card,#gatheringContent .system-card,#vendorContent .system-card,#achievementContent .system-card{min-height:116px}
+@media(max-width:650px){#craftingContent .system-card,#gatheringContent .system-card,#vendorContent .system-card,#achievementContent .system-card{min-height:0}}
