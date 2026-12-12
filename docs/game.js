@@ -42,6 +42,9 @@ $("resetBtn").addEventListener("click",()=>{if(confirm("Start a new hero? Export
 $("exportBtn").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=(state.name.replace(/[^a-z0-9_-]/gi,"_")||"hero")+".pqsave.json";a.click();URL.revokeObjectURL(a.href);});
 $("importBtn").addEventListener("click",()=>$("importFile").click());
 $("importFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const v=JSON.parse(await f.text());if(!v.name||!v.stats||!v.equipment)throw Error("This file is not a Progress Quest browser save.");state=v;state.paused=false;log("Save imported successfully.");save();render();start();}catch(err){alert("Could not import save: "+err.message);}e.target.value="";});
-window.addEventListener("beforeunload",save);
+
+$("fullscreenBtn").addEventListener("click",async()=>{const active=!document.body.classList.contains("game-fullscreen");document.body.classList.toggle("game-fullscreen",active);$("fullscreenBtn").setAttribute("aria-pressed",String(active));$("fullscreenBtn").textContent=active?"⛶ Exit full screen":"⛶ Full screen";try{if(active&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else if(!active&&document.fullscreenElement)await document.exitFullscreen();}catch{}});
+document.addEventListener("fullscreenchange",()=>{const active=!!document.fullscreenElement||document.body.classList.contains("game-fullscreen");$("fullscreenBtn").setAttribute("aria-pressed",String(active));});
+\nwindow.addEventListener("beforeunload",save);
 load();
 })();
