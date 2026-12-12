@@ -58,6 +58,8 @@ talents:["CHARACTER BUILD","Talents","Develop a specialization through persisten
 professions:["CRAFTING & GATHERING","Professions","Train crafting and gathering disciplines."],
 dungeons:["PVE CHALLENGES","Dungeons","Choose a dungeon challenge and review its boss and rewards."],
 raids:["ENDGAME ENCOUNTERS","Raids","Explore raid wings, boss rosters and encounter dossiers."],
+armory:["EQUIPMENT CODEX","Armory","Browse original weapons, armour sets, rarity tiers and rune effects."],
+rumours:["WORLD DISCOVERIES","Rumours","Collect traveler tales, regional clues and hidden dungeon leads."],
 world:["REALM ATLAS","World Atlas","Browse regions, biomes, recommended levels and threats."],
 gathering:["RESOURCE COLLECTION","Gathering","Collect ore, herbs, hides and arcane materials for crafting."],
 crafting:["PROFESSION WORKSHOP","Crafting","Use learned recipes and gathered materials to create equipment and supplies."],
