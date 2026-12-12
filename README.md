@@ -8,6 +8,21 @@ Relive the great adventure… this time in the terminal realm!
 - Online version:       http://progressquest.com/play/
 - Original version:     https://bitbucket.org/grumdrig/pq
 
+## Browser edition
+
+A browser-playable edition is published with GitHub Pages:
+
+- [Play Progress Quest in your browser](https://arkansasio.github.io/pq-cli2/game.html)
+- [Browser edition homepage](https://arkansasio.github.io/pq-cli2/)
+
+The browser edition runs as a static single-player game. It supports character
+creation, automatic adventuring, equipment and inventory, quests, browser-local
+autosaves, and JSON save import/export. The browser implementation is a
+separate adaptation; it does not yet reproduce every event and data table from
+the Python simulation or read/write the original `.pqw` format. The Python
+terminal edition remains the reference implementation for full game logic and
+native `.pqw` compatibility.
+
 ## Features
 
 - Faithful port of the game logic
