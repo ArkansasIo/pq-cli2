@@ -18,6 +18,28 @@ const groups=[
 {id:"codex",label:"Codex",subs:["Creatures","Items","Lore"]},
 {id:"settings",label:"Settings",subs:["Gameplay","Interface","Save data"]}
 ];
+groups.push(
+{id:"mounts",label:"Mounts & Travel",subs:["Mount stable","Mount collection","Flight paths","Travel routes"]},
+{id:"companions",label:"Companions",subs:["Companion roster","Companion gear","Companion talents","Companion missions"]},
+{id:"housing",label:"Housing",subs:["Home overview","Rooms & furnishings","Storage vault","Decorations"]},
+{id:"transmog",label:"Appearance",subs:["Outfit wardrobe","Appearance slots","Dye studio","Saved outfits"]},
+{id:"pets",label:"Pets & Minions",subs:["Pet collection","Pet abilities","Pet training","Pet journal"]},
+{id:"economy",label:"Economy",subs:["Wallet","Trading post","Auction listings","Price history"]},
+{id:"mail",label:"Mail & Trading",subs:["Inbox","Send mail","Trade requests","Trade history"]},
+{id:"factions",label:"Factions & Reputation",subs:["Faction overview","Reputation tracks","Faction vendors","Renown rewards"]},
+{id:"events",label:"World Events",subs:["Event calendar","World bosses","Public events","Seasonal events"]},
+{id:"tower",label:"Towers & Trials",subs:["Tower floors","Trial challenges","Floor rewards","Tower rankings"]},
+{id:"rifts",label:"Rifts & Expeditions",subs:["Rift finder","Rift modifiers","Expedition log","Rift rewards"]},
+{id:"boons",label:"Boons & Stones",subs:["Boonstone map","Guild control","Blessings","Siege schedule"]},
+{id:"runeforge",label:"Runeforge",subs:["Rune collection","Rune crafting","Rune combinations","Socket management"]},
+{id:"relics",label:"Relics & Artifacts",subs:["Relic inventory","Artifact powers","Set bonuses","Relic upgrades"]},
+{id:"seasons",label:"Seasons & Challenges",subs:["Season journey","Battle pass","Weekly challenges","Season rewards"]},
+{id:"leaderboards",label:"Leaderboards",subs:["Character rankings","Dungeon records","Raid rankings","PvP ladder"]},
+{id:"social",label:"Social Hub",subs:["Friends list","Groups","Community channels","Block list"]},
+{id:"interface",label:"Interface & HUD",subs:["HUD layout","Action bars","Panels & windows","Key bindings"]},
+{id:"accessibility",label:"Accessibility",subs:["Text & readability","Motion settings","Input assistance","Color settings"]},
+{id:"account",label:"Account & Security",subs:["Local profile","Privacy","Data management","About this build"]}
+);
 const raceData=["Half Orc","Half Man","Half Halfling","Double Hobbit","Hob-Hobbit","Low Elf","Dung Elf","Talking Pony","Gyrognome","Lesser Dwarf","Crested Dwarf","Eel Man","Panda Man","Trans-Kobold","Enchanted Motorcycle","Will o' the Wisp","Battle-Finch","Double Wookiee","Skraeling","Demicanadian","Land Squid"];
 const classData=["Ur-Paladin","Voodoo Princess","Robot Monk","Mu-Fu Monk","Mage Illusioner","Shiv-Knight","Inner Mason","Fighter/Organist","Puma Burgular","Runeloremaster","Hunter Strangler","Battle-Felon","Tickle-Mimic","Slow Poisoner","Bastard Lunatic","Lowling","Birdrider","Vermineer"];
 const creatures=["Anhkheg","Ant","Ape","Baluchitherium","Beholder","Black Pudding","Blink Dog","Bugbear","Carrion Crawler","Catoblepas","Centaur","Cockatrice","Couatl","Demogorgon","Djinn","Doppelganger","Black Dragon","Blue Dragon","Gold Dragon","Dryad","Efreet","Gargoyle","Gelatinous Cube","Ghost","Ghoul","Griffon","Banshee","Harpy","Hell Hound","Hydra","Lich","Manticore","Medusa","Minotaur","Mimic","Mind Flayer","Ogre","Owlbear","Pegasus","Purple Worm","Rakshasa","Rust Monster","Troll","Vampire","Werewolf","Wraith"];
@@ -51,11 +73,83 @@ if(id==="pvp")return card(s==="Rankings"?"PvP rankings":s==="Battlegrounds"?"Bat
 if(id==="achievements")return card(s==="Collections"?"Collection achievements":s==="Feats"?"Feats of strength":"Achievement milestones",entries(["First steps","Level 10","First dungeon","First raid","Master gatherer","Spell collector","World explorer","Legendary champion"].map((x,i)=>[x,"Achievement reward",data.achievements.includes(x)?"EARNED":"LOCKED"]))+'<div class="actions"><button data-action="achievement">Claim exploration milestone</button></div>');
 if(id==="codex"){const arr=s==="Creatures"?creatures:s==="Items"?["Stick","Broken Bottle","Shiv","Bowie Knife","Longsword","Bandyclef","Burlap","Mithril Mail","Diamond Mail"]:["The First Realm","The Green Fields","The Crystal Caverns","The Obsidian Keep","The Eclipse"];return card(s+" codex",entries(arr.map(x=>[x,"Archive entry","DISCOVERED"])));}
 if(id==="settings")return card(s+" settings",'<p class="muted">Browser edition preferences and local data controls.</p>'+entries(["Autosave","Reduced motion","Compact layout","Sound effects","Combat log detail"].map(x=>[x,"Local preference","DEFAULT"]))+'<div class="actions"><button data-action="export">Export systems profile</button><button data-action="reset">Reset systems profile</button></div>');
+const panelSets={
+mounts:["Stable manager","Mount equipment","Unlock requirements"],companions:["Roster manager","Bond progression","Mission board"],housing:["Property status","Interior editor","Storage management"],transmog:["Wardrobe slots","Appearance presets","Dye materials"],pets:["Collection book","Pet skill deck","Training grounds"],economy:["Currency balances","Market browser","Listing manager"],mail:["Mailbox folders","Compose message","Trade confirmation"],factions:["Faction standings","Reputation milestones","Vendor catalogue"],events:["Live event board","Encounter schedule","Reward track"],tower:["Floor selection","Trial modifiers","Reward chest"],rifts:["Rift portal","Affix selection","Expedition rewards"],boons:["Territory overview","Guild influence","Blessing effects"],runeforge:["Rune inventory","Forge recipes","Socket planner"],relics:["Relic loadout","Artifact traits","Set collection"],seasons:["Season objectives","Challenge tracker","Reward path"],leaderboards:["Regional standings","Personal records","Rank filters"],social:["Friends and contacts","Group finder","Channel directory"],interface:["HUD editor","Window manager","Action bar setup"],accessibility:["Display preferences","Input preferences","Motion preferences"],account:["Profile overview","Privacy controls","Local data tools"]};
+if(panelSets[id]){const names=panelSets[id];const active=names[0];const descriptions={
+"Stable manager":"Review travel companions, unlock status and active mount selection.",
+"Mount equipment":"Inspect mount tack, movement bonuses and cosmetic slots.",
+"Unlock requirements":"Track achievements and quests required for new travel options.",
+"Roster manager":"View recruited companions, roles and availability.",
+"Bond progression":"Track companion affinity, passive bonuses and loyalty milestones.",
+"Mission board":"Review companion assignments and their return rewards.",
+"Property status":"Manage your personal home and available upgrade spaces.",
+"Interior editor":"Organize rooms, furniture sets and decorative themes.",
+"Storage management":"Review personal vault capacity and stored materials.",
+"Wardrobe slots":"Manage armor appearance independently of equipped statistics.",
+"Appearance presets":"Save and switch between complete cosmetic outfits.",
+"Dye materials":"Track color pigments and customization resources.",
+"Collection book":"Browse collected pets and companion variants.",
+"Pet skill deck":"Review support abilities and passive effects.",
+"Training grounds":"Track pet experience and training milestones.",
+"Currency balances":"Review earned currencies and account-bound balances.",
+"Market browser":"Browse trade listings; live marketplace access is not connected.",
+"Listing manager":"Manage local listing drafts and trade notes.",
+"Mailbox folders":"Organize received and saved messages.",
+"Compose message":"Prepare a local mail draft and item checklist.",
+"Trade confirmation":"Review trade safety steps before exchanging items.",
+"Faction standings":"Compare reputation progress across factions.",
+"Reputation milestones":"Track standing thresholds and unlocks.",
+"Vendor catalogue":"Browse faction reward categories.",
+"Live event board":"Review scheduled and recurring world activities.",
+"Encounter schedule":"Track boss and public encounter rotations.",
+"Reward track":"Review event currency and reward milestones.",
+"Floor selection":"Choose from the 100-floor tower progression plan.",
+"Trial modifiers":"Review challenge rules and difficulty modifiers.",
+"Reward chest":"Track tower completion rewards.",
+"Rift portal":"Review available rift tiers and entry requirements.",
+"Affix selection":"Inspect challenge modifiers before entering a rift.",
+"Expedition rewards":"Track rift completion and earned rewards.",
+"Territory overview":"Review boonstone ownership and contested territories.",
+"Guild influence":"Track local guild control contributions.",
+"Blessing effects":"Inspect active regional blessings and bonuses.",
+"Rune inventory":"Browse collected runes and their effects.",
+"Forge recipes":"Review rune recipes and crafting requirements.",
+"Socket planner":"Plan rune placement on compatible equipment.",
+"Relic loadout":"Manage relics and their equipped slots.",
+"Artifact traits":"Inspect artifact powers and upgrade paths.",
+"Set collection":"Track set pieces and completion bonuses.",
+"Season objectives":"Review seasonal progression milestones.",
+"Challenge tracker":"Track weekly and repeatable challenge objectives.",
+"Reward path":"Review season rewards and unlock requirements.",
+"Regional standings":"Browse locally stored ranking snapshots.",
+"Personal records":"Track best times and personal achievements.",
+"Rank filters":"Filter leaderboards by activity and category.",
+"Friends and contacts":"Manage local contact notes and favorite players.",
+"Group finder":"Review party roles and group composition tools.",
+"Channel directory":"Browse available chat channel categories.",
+"HUD editor":"Plan the layout of the in-game heads-up display.",
+"Window manager":"Review panels, windows and dock positions.",
+"Action bar setup":"Organize skills and quick-access actions.",
+"Display preferences":"Adjust readable text and visual presentation.",
+"Input preferences":"Review keyboard, controller and touch controls.",
+"Motion preferences":"Configure reduced-motion presentation.",
+"Profile overview":"Review local account identity and profile settings.",
+"Privacy controls":"Review local privacy and data-handling options.",
+"Local data tools":"Export or reset locally stored game data."
+};
+return names.map((n,i)=>card(n,'<p class="muted">'+esc(descriptions[n]||"Manage this game system and its progression.")+'</p><div class="metricrow">'+metric(i+1,"Panel") +metric("LOCAL","Mode")+metric("READY","Status")+'</div><p class="tag">SUBPANEL '+(i+1)+' · '+esc(s.toUpperCase())+'</p>',i===0?"wide":"third")).join("")+
+card("Related submenus",'<div class="panel-links">'+groups.find(x=>x.id===id).subs.map(x=>'<button type="button" data-sub="'+esc(x)+'">'+esc(x)+'</button>').join("")+'</div>',"wide");
+}
 return card("Subpage",'<p class="muted">System panel under construction.</p>');
 }
-function render(){const g=groups.find(x=>x.id===current);$("nav").innerHTML=groups.map(x=>'<a href="#'+x.id+'" data-group="'+x.id+'" class="'+(x.id===current?"active":"")+'">'+x.label+'</a>').join("");$("crumb").textContent="CODEX / "+g.label.toUpperCase()+" / "+sub.toUpperCase();$("heading").textContent=g.label;$("intro").textContent="Explore "+g.label.toLowerCase()+" features, controls and progression."; $("subnav").innerHTML=g.subs.map(x=>'<button class="'+(x===sub?"active":"")+'" data-sub="'+esc(x)+'">'+esc(x)+'</button>').join("");$("page").innerHTML=bodyFor(current,sub);}
-$("nav").addEventListener("click",e=>{const a=e.target.closest("[data-group]");if(!a)return;e.preventDefault();current=a.dataset.group;sub=groups.find(x=>x.id===current).subs[0];render();});
+function render(){const g=groups.find(x=>x.id===current);const query=($("navSearch")?.value||"").trim().toLowerCase();$("nav").innerHTML=groups.map(x=>{const matches=!query||x.label.toLowerCase().includes(query)||x.subs.some(y=>y.toLowerCase().includes(query));return '<details class="nav-group" data-menu="'+x.id+'" '+(x.id===current||query?"open":"")+(matches?"":" hidden")+'><summary>'+esc(x.label)+'</summary><div class="nav-children"><a href="#'+x.id+'" data-group="'+x.id+'" class="'+(x.id===current?"active":"")+'">Overview</a>'+x.subs.map(y=>'<a href="#'+x.id+'/'+encodeURIComponent(y)+'" data-group="'+x.id+'" data-sub="'+esc(y)+'" class="'+(x.id===current&&y===sub?"active":"")+'" '+(query&&!y.toLowerCase().includes(query)&&!x.label.toLowerCase().includes(query)?"hidden":"")+'>'+esc(y)+'</a>').join("")+'</div></details>';}).join("");$("crumb").textContent="CODEX / "+g.label.toUpperCase()+" / "+sub.toUpperCase();$("heading").textContent=g.label;$("intro").textContent="Explore "+g.label.toLowerCase()+" features, controls and progression."; $("subnav").innerHTML=g.subs.map(x=>'<button class="'+(x===sub?"active":"")+'" data-sub="'+esc(x)+'">'+esc(x)+'</button>').join("");$("page").innerHTML=bodyFor(current,sub);}
+$("nav").addEventListener("click",e=>{const a=e.target.closest("[data-group]");if(!a)return;e.preventDefault();current=a.dataset.group;sub=a.dataset.sub||groups.find(x=>x.id===current).subs[0];render();});
 $("subnav").addEventListener("click",e=>{const b=e.target.closest("[data-sub]");if(!b)return;sub=b.dataset.sub;render();});
+$("page").addEventListener("click",e=>{const b=e.target.closest("[data-sub]");if(!b)return;sub=b.dataset.sub;render();});
+$("navSearch").addEventListener("input",render);
+$("menuHome").addEventListener("click",()=>{current="overview";sub="Dashboard";$("navSearch").value="";render();});
+$("expandMenus").addEventListener("click",()=>document.querySelectorAll(".nav-group:not([hidden])").forEach(x=>x.open=true));
+$("collapseMenus").addEventListener("click",()=>document.querySelectorAll(".nav-group").forEach(x=>x.open=false));
 $("page").addEventListener("click",e=>{const b=e.target.closest("[data-action]");if(!b)return;const a=b.dataset.action;let msg="";if(a==="rename"){data.name=$("rename").value.trim()||"Adventurer";msg="Character profile saved."}if(a==="level"){data.level++;msg="Training complete. Level increased."}if(a==="potion"){const i=data.inventory.indexOf("Healing Potion");if(i>=0){data.inventory.splice(i,1);msg="Healing potion used."}else msg="No healing potion available."}if(a==="loot"){data.inventory.push("Mysterious Supply Crate");data.gold+=5;msg="Found supplies and 5 gold."}if(a==="equip"){data.gear.Weapon="Iron Longsword";msg="Iron Longsword equipped."}if(a==="repair"){if(data.gold>=10){data.gold-=10;msg="Equipment repaired."}else msg="Not enough gold."}if(a==="temper"||a==="masterwork"){const cost=a==="temper"?20:35;if(data.gold>=cost){data.gold-=cost;data.gear.Weapon+=(a==="temper"?" · Tempered":" · Masterworked");msg="Weapon enhancement complete."}else msg="Not enough gold."}if(a==="quest"){data.quests.push("Clear the Green Fields");data.gold+=10;msg="Quest objective completed. 10 gold earned."}if(a==="world"){if(data.world<9){data.world++;msg="Advanced to world tier "+data.world+"."}else msg="All world tiers unlocked."}if(a==="dungeon"){data.dungeonClears++;data.gold+=20;msg="Dungeon cleared. 20 gold earned."}if(a==="raid"){data.raidClears++;data.gold+=50;msg="Raid encounter cleared. 50 gold earned."}if(a==="gather"){data.materials["Iron Ore"]+=2;data.materials.Herbs+=1;data.professions.Mining=(data.professions.Mining||1)+1;msg="Gathered ore and herbs. Mining skill increased."}if(a==="craft"){if(data.materials["Iron Ore"]>=2){data.materials["Iron Ore"]-=2;data.inventory.push("Forged Iron Blade");data.professions.Blacksmithing=(data.professions.Blacksmithing||1)+1;msg="Crafted Forged Iron Blade."}else msg="Need 2 Iron Ore to craft."}if(a==="guild"){data.guild=$("guildName").value.trim()||"Wayfarers";msg="Guild hall updated."}if(a==="donate"){if(data.gold>=10){data.gold-=10;msg="10 gold donated to the guild."}else msg="Not enough gold."}if(a==="party"){if(data.party.length<5){data.party.push("Companion: "+["Tarin","Eira","Kestrel","Orin"][data.party.length%4]);msg="Companion recruited."}else msg="Party is full."}if(a==="achievement"){if(!data.achievements.includes("World explorer"))data.achievements.push("World explorer");msg="World explorer achievement claimed."}if(a==="export"){const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="progress-quest-systems.json";a.click();URL.revokeObjectURL(url);msg="Systems profile exported."}if(a==="reset"){if(confirm("Reset this systems profile?")){localStorage.removeItem(KEY);localStorage.removeItem(SHARED_KEY);localStorage.removeItem(GAME_KEY);location.reload();return;}}if(a==="pvp"){data.gold+=3;msg="Training match complete. You earned 3 gold."}save();render();if(msg)alert(msg);});
 render();
 })();
