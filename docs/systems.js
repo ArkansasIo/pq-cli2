@@ -1,5 +1,5 @@
 (()=>{"use strict";
-const $=id=>document.getElementById(id),KEY="pqcli-systems-v1";
+const $=id=>document.getElementById(id),KEY="pqcli-systems-v1",SHARED_KEY="pqcli-shared-profile-v1",GAME_KEY="pqcli-browser-save-v1";
 const groups=[
 {id:"overview",label:"Overview",subs:["Dashboard","System status"]},
 {id:"character",label:"Character",subs:["Profile","Attributes","Talents","Titles"]},
@@ -25,9 +25,11 @@ const spells=["Slime Finger","Rabbit Punch","Hastiness","Good Move","Sadness","S
 const gearSlots=["Weapon","Shield","Helm","Hauberk","Brassairts","Vambraces","Gauntlets","Gambeson","Cuisses","Greaves","Sollerets"];
 const profs=["Mining","Herbalism","Skinning","Alchemy","Blacksmithing","Leatherworking","Tailoring","Enchanting","Jewelcrafting","Cooking","Engineering"];
 const worldNames=["Green Fields","Whispering Woods","Misty Mountains","Sunken Road","Ashen Wastes","Crystal Caverns","Dragon's March","Obsidian Keep","Eclipse Frontier"];
-let data;try{data=JSON.parse(localStorage.getItem(KEY)||"null")}catch{};if(!data)data={name:"Adventurer",level:1,world:1,gold:50,stats:{STR:12,CON:12,DEX:12,INT:12,WIS:12,CHA:12},inventory:["Traveler's Rations","Iron Ore","Healing Potion"],gear:{Weapon:"Stick",Shield:"",Helm:"",Hauberk:"Burlap",Brassairts:"",Vambraces:"",Gauntlets:"",Gambeson:"",Cuisses:"",Greaves:"",Sollerets:""},professions:{},quests:[],achievements:[],materials:{"Iron Ore":4,"Herbs":3,"Hide":2},guild:"Wayfarers",party:["Adventurer","Companion: Mira","Companion: Borin"],skills:[],dungeonClears:0,raidClears:0};
+const defaults={name:"Adventurer",level:1,world:1,gold:50,stats:{STR:12,CON:12,DEX:12,INT:12,WIS:12,CHA:12},inventory:["Traveler's Rations","Iron Ore","Healing Potion"],gear:{Weapon:"Stick",Shield:"",Helm:"",Hauberk:"Burlap",Brassairts:"",Vambraces:"",Gauntlets:"",Gambeson:"",Cuisses:"",Greaves:"",Sollerets:""},professions:{},quests:[],achievements:[],materials:{"Iron Ore":4,"Herbs":3,"Hide":2},guild:"Wayfarers",party:["Adventurer","Companion: Mira","Companion: Borin"],skills:[],dungeonClears:0,raidClears:0};
+let data;try{data=JSON.parse(localStorage.getItem(SHARED_KEY)||"null")||JSON.parse(localStorage.getItem(KEY)||"null")}catch{};if(!data){let g=null;try{g=JSON.parse(localStorage.getItem(GAME_KEY)||"null")}catch{};data={...defaults,...(g?{name:g.name,level:g.level,gold:g.gold,stats:g.stats,inventory:g.inventory,gear:{...defaults.gear,Weapon:g.equipment?.Weapon||defaults.gear.Weapon,Hauberk:g.equipment?.Armor||defaults.gear.Hauberk}}:{})};}
+data={...defaults,...data};data.stats={...defaults.stats,...(data.stats||{})};data.gear={...defaults.gear,...(data.gear||{})};data.materials={...defaults.materials,...(data.materials||{})};data.professions=data.professions||{};data.quests=Array.isArray(data.quests)?data.quests:[];data.achievements=Array.isArray(data.achievements)?data.achievements:[];data.inventory=Array.isArray(data.inventory)?data.inventory:[];data.party=Array.isArray(data.party)?data.party:defaults.party.slice();
 let current="overview",sub="Dashboard";
-const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(data));localStorage.setItem(SHARED_KEY,JSON.stringify(data));try{const raw=localStorage.getItem(GAME_KEY);if(raw){const g=JSON.parse(raw);g.name=data.name;g.level=Math.max(g.level||1,data.level||1);g.gold=data.gold;g.stats={...g.stats,...data.stats};g.inventory=data.inventory.slice();g.equipment={...g.equipment,Weapon:data.gear.Weapon||g.equipment?.Weapon,Armor:data.gear.Hauberk||g.equipment?.Armor};localStorage.setItem(GAME_KEY,JSON.stringify(g));}}catch{}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const card=(title,body,cls="")=>'<article class="card '+cls+'"><h2>'+title+'</h2>'+body+'</article>';
 const metric=(n,l)=>'<div class="metric"><b>'+n+'</b><small>'+l+'</small></div>';
