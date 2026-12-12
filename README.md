@@ -17,9 +17,11 @@ A browser-playable edition is published with GitHub Pages:
 
 The browser edition runs as a static single-player game. It supports character
 creation, automatic adventuring, equipment and inventory, quests, browser-local
-autosaves, and JSON save import/export. The browser implementation is a
-separate adaptation; it does not yet reproduce every event and data table from
-the Python simulation or read/write the original `.pqw` format. The Python
+autosaves, and JSON save import/export. The Browser Adventure and Systems Codex
+now synchronize the shared character profile (name, level, gold, attributes,
+inventory and equipment) through browser local storage. The browser implementation
+is a separate adaptation; it does not yet reproduce every event and data table
+from the Python simulation or read/write the original `.pqw` format. The Python
 terminal edition remains the reference implementation for full game logic and
 native `.pqw` compatibility.
 
