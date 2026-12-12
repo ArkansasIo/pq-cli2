@@ -25,15 +25,17 @@ small,.muted{color:var(--muted)}footer{text-align:center;color:var(--muted);padd
 </head>
 <body><main>
 <header class="hero">
-<div class="eyebrow">A classic idle adventure · terminal edition</div>
+<div class="eyebrow">A classic idle adventure · browser + terminal editions</div>
 <h1>Progress Quest</h1>
-<p class="lead">Relive the great adventure in the terminal realm. Build a character, set the quest in motion, and let the numbers climb.</p>
+<p class="lead">Create a hero and set an automatic fantasy adventure in motion. Play directly in your browser, or run the original Python terminal edition.</p>
 <div class="actions">
-<a class="btn" href="https://github.com/ArkansasIo/pq-cli2">View source on GitHub</a>
+<a class="btn" href="game.html">Play in your browser</a>
+<a class="btn secondary" href="https://github.com/ArkansasIo/pq-cli2">View source on GitHub</a>
 <a class="btn secondary" href="https://pypi.org/project/pqcli/">Install pqcli</a>
 </div>
 </header>
-<section><h2>Play locally</h2><p>This repository is a Python terminal game. GitHub Pages hosts this project page and documentation; it does not run the interactive terminal application in a browser.</p><pre><code>python -m pip install --user pqcli
+<section><h2>Browser edition</h2><p>The browser edition is a standalone single-player game with automatic encounters, character progression, equipment, loot, quests, local autosave, and save import/export.</p><p><a href="game.html">Launch Progress Quest in your browser →</a></p></section>
+<section><h2>Play the original terminal edition</h2><p>The original Python terminal application remains available alongside the browser edition.</p><pre><code>python -m pip install --user pqcli
 pqcli</code></pre><p class="muted">Requires Python 3.10 or newer. Run <code>pqcli --basic</code> for the minimal terminal interface.</p></section>
 <section><h2>Included features</h2><div class="grid">
 <div class="tile"><strong>Character progression</strong><br>Classic Progress Quest character and adventure simulation.</div>
