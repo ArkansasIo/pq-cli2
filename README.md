@@ -220,3 +220,7 @@ features are implemented.
 The browser adventure includes an original fantasy content catalog with 16 dungeon expeditions, eight raid dossiers, named boss rosters, repeatable local challenge records, equipment rarity and item levels, weapon and armour set bonuses, rune effect references, and discoverable world rumours. Open the **Armory** and **Rumours** pages in the game navigation to browse the catalogs.
 
 Dungeon and raid challenge buttons award local simulated progression and catalog rewards. Raid group sizes and boss rosters are encounter design data only: the static GitHub Pages build does not provide live matchmaking, multiplayer combat, server-authoritative loot, or persistent online realms. Armory codex samples and rune inscriptions are collection/reference features, not a complete affix-roll or socket-combat system. All names, descriptions and item designs in this expansion are original.
+
+### Loot affixes and item forge
+
+Combat loot can roll rarity-based affix descriptions. Equipped gear contributes a small defensive gear-power value to the local auto-battle simulation. The Armory forge supports ten enhancement ranks, salvaging spare inventory items into iron/arcane materials, and recording up to two rune sockets per equipped weapon. Dungeon and raid challenge rewards provide forge materials. Affix descriptions currently act as item modifiers in the catalog, while full attribute-sheet recalculation and individual rune combat effects remain future work.
