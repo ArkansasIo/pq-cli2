@@ -103,3 +103,15 @@ footer{padding:4px 0 5px;font-size:.62rem}
 @media(max-width:1050px){.game-frame{grid-template-columns:190px minmax(0,1fr)}.layout{grid-template-columns:minmax(0,1fr)}.sidecol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sidecol>.panel{margin:0}.maincol{overflow:visible}.page-stage{overflow:auto}}
 @media(max-width:760px){body{height:auto;min-height:100dvh;overflow:auto}.shell{height:auto;min-height:100dvh}.game-topbar{margin:0 -12px 8px;padding:0 12px;gap:10px}.brandmark{min-width:0}.top-context{display:none}.top-tools button{font-size:.68rem;padding:7px}.game-frame{display:flex;flex-direction:column;gap:8px}.left-nav{order:0;display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden;min-height:0;padding:7px;gap:5px}.nav-heading,.nav-submenu{display:none}.nav-link{flex:0 0 auto;width:auto;display:flex;gap:6px;padding:7px 9px}.nav-link>span{width:22px;height:24px}.nav-link small{display:none}.nav-link b{white-space:nowrap;font-size:.7rem}.page-stage{overflow:visible}.page-heading{min-height:70px}.layout{display:grid;grid-template-columns:1fr}.maincol,.sidecol{overflow:visible}.sidecol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.bottom-bar{margin:10px -12px 0;padding:0 10px}.bottom-shortcuts{display:none}}
 @media(max-width:500px){.sidecol{grid-template-columns:1fr}.page-heading h2{font-size:1.35rem}.page-heading p:not(.eyebrow){max-width:230px}.bottom-save{display:none}}
+
+
+/* Expanded RPG system pages */
+.system-intro{padding:11px 13px;margin:12px 0 15px;background:#111a27;border:1px solid #3d4b60;border-radius:8px;color:#aab8ca;font-size:.78rem;line-height:1.55}
+.system-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.system-card{display:flex;justify-content:space-between;align-items:center;gap:12px;min-width:0;padding:13px;background:linear-gradient(145deg,#202d3e,#141d2a);border:1px solid #43516a;border-radius:9px}
+.system-card h3{margin:0;color:#f0dcae;font:700 1rem Georgia}.system-card small{display:block;margin-top:4px;color:#c1a76f;font-size:.65rem;letter-spacing:.06em}.system-card p{margin:7px 0 0;color:#aab6c7;font-size:.75rem;line-height:1.45}
+.system-card button{flex:0 0 auto;padding:7px 10px;font-size:.68rem;border-color:#806c45;background:#343044;color:#f3dca3}.system-card button:disabled{opacity:.6;cursor:default}
+.talent-points{padding:9px 12px;margin-bottom:10px;border:1px solid #806c45;border-radius:7px;background:#28263a;color:#d4c4a1;font-size:.78rem}.talent-points b{color:#f5d58a}
+.layout.single-view{grid-template-columns:minmax(0,1fr)}.layout.single-view .maincol{display:none}.layout.single-view .sidecol{display:block;overflow-y:auto}.layout.single-view .sidecol>.page-panel.is-visible{max-width:1100px;margin:0 auto 12px}
+@media(max-width:1050px){.layout.single-view{grid-template-columns:1fr}.layout.single-view .sidecol{display:block}}
+@media(max-width:650px){.system-list{grid-template-columns:1fr}.system-card{padding:11px}.system-card h3{font-size:.92rem}.layout.single-view .sidecol{display:block}}
