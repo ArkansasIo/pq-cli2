@@ -25,6 +25,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Validate browser JavaScript
         run: node --check docs/game.js
+      - name: Validate systems portal JavaScript
+        run: node --check docs/systems.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact
