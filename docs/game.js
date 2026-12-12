@@ -76,6 +76,16 @@ $("pageDescription").textContent=pageInfo[page][2];
 }
 document.querySelectorAll("[data-page]").forEach(button=>button.addEventListener("click",()=>showPage(button.dataset.page)));
 
+window.PQ_GAME_API={
+get state(){return state;},
+log(message){if(!state)return;log(message);render();save();},
+grantXP(amount){if(!state)return;addXP(Math.max(0,Number(amount)||0));render();save();},
+grantGold(amount){if(!state)return;state.gold=Math.max(0,state.gold+(Number(amount)||0));render();save();},
+addItem(item){if(!state)return;state.inventory.unshift(String(item));render();save();},
+heal(amount){if(!state)return;state.hp=Math.min(state.maxHp,state.hp+Math.max(0,Number(amount)||0));render();save();},
+equip(slot,item){if(!state)return;state.equipment[slot]=String(item);render();save();},
+refresh(){if(state){render();save();}}
+};
 window.PQ_STATE=state;showPage("adventure");
 window.addEventListener("beforeunload",save);
 load();
