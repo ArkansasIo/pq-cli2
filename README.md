@@ -201,3 +201,16 @@ try making sure that your `$TERM` variable is set to a value which supports
 
     TERM=xterm-256color pqcli
 
+
+### Expanded Systems Codex navigation
+
+The Systems Codex includes searchable, collapsible category menus with direct
+subpage links, expand/collapse controls, and responsive layouts. Its expanded
+directory covers character progression, inventory, equipment, spells, quests,
+world exploration, dungeons, raids, professions, guilds, parties, PvP,
+achievements, collections, mounts, companions, housing, appearance, pets,
+economy, mail and trading, factions, events, towers, rifts, boonstones, runes,
+relics, seasons, leaderboards, social tools, interface configuration,
+accessibility, and account settings. The additional directory pages are local
+browser reference panels; they do not imply that online services or server-side
+features are implemented.
