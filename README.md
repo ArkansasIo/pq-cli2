@@ -17,7 +17,7 @@ A browser-playable edition is published with GitHub Pages:
 
 The browser edition runs as a static single-player game. It supports character
 creation, automatic adventuring, equipment and inventory, quests, browser-local
-autosaves, and JSON save import/export. The Browser Adventure and Systems Codex
+autosaves, and JSON save import/export. The game now includes spell learning, talent progression, profession training, dungeon rewards, eight equipment slots, inventory equipping, gathering, recipe-based crafting, a merchant, consumable healing tonics, and claimable achievements. The Browser Adventure and Systems Codex
 now synchronize the shared character profile (name, level, gold, attributes,
 inventory and equipment) through browser local storage. The browser implementation
 is a separate adaptation; it does not yet reproduce every event and data table
