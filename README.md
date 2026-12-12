@@ -214,3 +214,9 @@ relics, seasons, leaderboards, social tools, interface configuration,
 accessibility, and account settings. The additional directory pages are local
 browser reference panels; they do not imply that online services or server-side
 features are implemented.
+
+## Expanded fantasy RPG content library
+
+The browser adventure includes an original fantasy content catalog with 16 dungeon expeditions, eight raid dossiers, named boss rosters, repeatable local challenge records, equipment rarity and item levels, weapon and armour set bonuses, rune effect references, and discoverable world rumours. Open the **Armory** and **Rumours** pages in the game navigation to browse the catalogs.
+
+Dungeon and raid challenge buttons award local simulated progression and catalog rewards. Raid group sizes and boss rosters are encounter design data only: the static GitHub Pages build does not provide live matchmaking, multiplayer combat, server-authoritative loot, or persistent online realms. Armory codex samples and rune inscriptions are collection/reference features, not a complete affix-roll or socket-combat system. All names, descriptions and item designs in this expansion are original.
