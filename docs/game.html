@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10141d"><title>Play Progress Quest</title><link rel="stylesheet" href="game.css"></head>
+<body><div class="shell">
+<header class="top"><a href="./">← Project home</a><div><span class="live-dot"></span> BROWSER ADVENTURE</div><button id="pauseBtn" class="quiet">Pause</button></header>
+<section id="create" class="create panel"><p class="eyebrow">THE ADVENTURE BEGINS</p><h1>Progress Quest</h1><p class="muted">Create a hero. The quest advances automatically while you watch.</p>
+<form id="createForm"><label>Hero name<input id="heroName" maxlength="22" required value="Adventurer"></label><div class="formrow"><label>Race<select id="race"><option>Human</option><option>Elf</option><option>Dwarf</option><option>Halfling</option><option>Gnome</option><option>Half-Orc</option></select></label><label>Class<select id="heroClass"><option>Fighter</option><option>Wizard</option><option>Rogue</option><option>Cleric</option><option>Ranger</option><option>Paladin</option></select></label></div><button class="primary" type="submit">Begin the Quest</button></form></section>
+<main id="game" hidden>
+<div class="herohead panel"><div><p class="eyebrow">YOUR CHAMPION</p><h1 id="name"></h1><p id="identity" class="muted"></p></div><div class="level"><small>LEVEL</small><strong id="level">1</strong><small id="title">Novice</small></div></div>
+<div class="layout"><section class="maincol">
+<div class="panel"><div class="sectionhead"><h2>Adventure</h2><span id="status" class="status">AUTOPLAY ACTIVE</span></div><div class="scene"><div class="sigil">⚔</div><div><strong id="zone">The Green Fields</strong><p id="encounter">A new adventure awaits.</p></div></div><div class="bars"><label>Health <span id="hpText"></span><i><b id="hpBar"></b></i></label><label>Experience <span id="xpText"></span><i><b id="xpBar"></b></i></label></div><div class="stats" id="stats"></div></div>
+<div class="panel"><div class="sectionhead"><h2>Chronicle</h2><button id="clearLog" class="quiet">Clear</button></div><ol id="log" class="log" aria-live="polite"></ol></div>
+</section><aside class="sidecol">
+<div class="panel"><h2>Character</h2><div id="attributes" class="attributes"></div><div class="buttonrow"><button id="restBtn">Rest</button><button id="saveBtn">Save</button></div></div>
+<div class="panel"><h2>Equipment</h2><div id="equipment" class="equipment"></div></div>
+<div class="panel"><h2>Inventory</h2><ul id="inventory" class="inventory"></ul></div>
+<div class="panel"><h2>Quest</h2><p id="questText" class="muted"></p><div class="questprogress"><b id="questBar"></b></div><p id="questCount" class="tiny"></p></div>
+<div class="panel"><h2>Save data</h2><div class="buttonrow"><button id="exportBtn">Export</button><button id="importBtn">Import</button><button id="resetBtn" class="danger">New hero</button></div><input id="importFile" type="file" accept="application/json" hidden><p class="tiny">Progress saves automatically in this browser. Export a backup to move it to another device.</p></div>
+</aside></div></main><footer>Progress Quest browser edition · Local single-player save</footer></div><script src="game.js"></script></body></html>
