@@ -138,3 +138,12 @@ footer{padding:4px 0 5px;font-size:.62rem}
 #dungeonContent .system-card,#raidContent .system-card{min-height:140px}
 .system-card small{color:#d6bd86}
 @media(max-width:650px){#dungeonContent .system-card,#raidContent .system-card,#rumoursContent .system-card{min-height:0}}
+
+/* Item enhancement forge */
+.item-forge{margin-top:22px;padding:16px;border:1px solid #806c45;border-radius:10px;background:linear-gradient(145deg,#242d3c,#151d29)}
+.item-forge h3{margin:0 0 7px;color:#f0d99f;font:700 1.05rem Georgia}
+.item-forge>p{color:#aab8ca;font-size:.75rem}
+.forge-status{padding:12px;background:#0f1722;border:1px solid #39485c;border-radius:7px;color:#d5c49a;font-size:.78rem;line-height:1.9;overflow-wrap:anywhere}
+.forge-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.forge-actions button{font-size:.72rem;border-color:#90764b;background:#383246}
+.forge-actions button:disabled{opacity:.45;cursor:not-allowed}
