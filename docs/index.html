@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171a24">
+<title>Progress Quest CLI</title>
+<style>
+:root{color-scheme:dark;--bg:#11131b;--panel:#1b2030;--gold:#e7bd69;--muted:#aab2c5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#293047 0,#11131b 55%);color:#f3f0e8;font:16px/1.6 system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:56px 22px 80px}.hero{text-align:center;padding:42px 20px 34px}
+.eyebrow{color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;font-weight:700}
+h1{font:700 clamp(2.5rem,7vw,5rem)/1.05 Georgia,serif;margin:14px 0;color:#fff1cf}
+.lead{max-width:680px;margin:18px auto;color:var(--muted);font-size:1.15rem}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:28px 0}
+a.btn{display:inline-block;padding:12px 19px;border-radius:8px;text-decoration:none;font-weight:700;background:var(--gold);color:#211a0c}
+a.secondary{background:transparent;color:#f3f0e8;border:1px solid #69718a}
+section{background:#1b2030dd;border:1px solid #343c52;border-radius:14px;padding:24px;margin:18px 0}
+h2{font:700 1.55rem Georgia,serif;color:#ffe3a4;margin:0 0 12px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}pre{overflow:auto;background:#0c0e14;padding:16px;border-radius:9px;color:#d9e4ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tile{background:#121622;padding:17px;border-radius:10px;border:1px solid #343c52}.tile strong{color:#f4d38e}
+small,.muted{color:var(--muted)}footer{text-align:center;color:var(--muted);padding:30px}
+</style>
+</head>
+<body><main>
+<header class="hero">
+<div class="eyebrow">A classic idle adventure · terminal edition</div>
+<h1>Progress Quest</h1>
+<p class="lead">Relive the great adventure in the terminal realm. Build a character, set the quest in motion, and let the numbers climb.</p>
+<div class="actions">
+<a class="btn" href="https://github.com/ArkansasIo/pq-cli2">View source on GitHub</a>
+<a class="btn secondary" href="https://pypi.org/project/pqcli/">Install pqcli</a>
+</div>
+</header>
+<section><h2>Play locally</h2><p>This repository is a Python terminal game. GitHub Pages hosts this project page and documentation; it does not run the interactive terminal application in a browser.</p><pre><code>python -m pip install --user pqcli
+pqcli</code></pre><p class="muted">Requires Python 3.10 or newer. Run <code>pqcli --basic</code> for the minimal terminal interface.</p></section>
+<section><h2>Included features</h2><div class="grid">
+<div class="tile"><strong>Character progression</strong><br>Classic Progress Quest character and adventure simulation.</div>
+<div class="tile"><strong>Two interfaces</strong><br>Colorful curses interface and minimal basic mode.</div>
+<div class="tile"><strong>Persistent saves</strong><br>Local save data with backups and multiple save slots.</div>
+<div class="tile"><strong>Custom data</strong><br>Replace JSON lists for monsters, spells, gear, races and classes.</div>
+</div></section>
+<section><h2>Docker</h2><pre><code>docker compose build
+docker compose run --rm pqcli-init
+docker compose up -d pqcli</code></pre></section>
+<section><h2>Documentation &amp; source</h2><p>Read the <a href="https://github.com/ArkansasIo/pq-cli2#readme">README</a> for installation, save import/export, customization, Docker usage and troubleshooting.</p><p>Found a bug or want to contribute? Visit the <a href="https://github.com/ArkansasIo/pq-cli2/issues">issue tracker</a>.</p></section>
+<footer>Progress Quest CLI · GitHub Pages project site</footer>
+</main></body></html>
