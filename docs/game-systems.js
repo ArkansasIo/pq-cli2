@@ -23,7 +23,7 @@ const name=b.dataset.systemName,action=b.dataset.systemAction;
 if(action==="learn-spell"){const spell=data.spells.find(x=>x.name===name);if(!spell||s.level<spell.level||s.learnedSpells.includes(name))return;s.learnedSpells.push(name);api.log("Spell learned: "+name+".");}
 else if(action==="talent"){const t=data.talents.find(x=>x.name===name);if(!t)return;const spent=Object.values(s.talents).reduce((a,v)=>a+v,0),points=Math.floor((s.level-1)/3);if((s.talents[name]||0)>=t.max||spent>=points)return;s.talents[name]=(s.talents[name]||0)+1;api.log("Talent trained: "+name+" (rank "+s.talents[name]+").");}
 else if(action==="profession"){if(s.gold<3)return;s.gold-=3;s.professionLevels[name]=Math.min(100,(s.professionLevels[name]||1)+1);api.log(name+" practice complete. Profession rank "+s.professionLevels[name]+".");}
-else if(action==="dungeon"){const d=data.dungeons.find(x=>x.name===name);if(!d||s.level<d.tier*4)return;const clear=(s.dungeonClears[name]||0)+1;s.dungeonClears[name]=clear;const gold=12+d.tier*8,xp=35+d.tier*25;api.grantGold(gold);api.grantXP(xp);api.addItem(d.loot);api.log("Dungeon boss defeated: "+d.boss+". Reward: "+d.loot+", "+gold+" gold and "+xp+" XP.");}
+else if(action==="dungeon"){const d=data.dungeons.find(x=>x.name===name);if(!d||s.level<d.tier*4)return;const clear=(s.dungeonClears[name]||0)+1;s.dungeonClears[name]=clear;s.dungeons=(s.dungeons||0)+1;const gold=12+d.tier*8,xp=35+d.tier*25;api.grantGold(gold);api.grantXP(xp);api.addItem(d.loot);api.log("Dungeon boss defeated: "+d.boss+". Reward: "+d.loot+", "+gold+" gold and "+xp+" XP.");}
 persist();refresh();
 });
 document.addEventListener("pq:render",refresh);
