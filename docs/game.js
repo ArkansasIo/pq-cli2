@@ -10,7 +10,7 @@ let state = null, timer = null;
 function mash(){let n=0xEFC8249D;return data=>{const units=String(data);for(let i=0;i<units.length;i++){n+=units.charCodeAt(i);let h=0.02519603282416938*n;n=h>>>0;h-=n;h*=n;n=h>>>0;h-=n;n+=h*4294967296;}return (n>>>0)/4294967296;};}
 function alea(seed){const m=mash();let s0=m(" "),s1=m(" "),s2=m(" "),c=1;for(const arg of [String(seed)]){s0-=m(arg);if(s0<0)s0++;s1-=m(arg);if(s1<0)s1++;s2-=m(arg);if(s2<0)s2++;}return [s0,s1,s2,c];}
 const rand = n => {if(!state?.rng)return Math.floor(Math.random()*n);let [s0,s1,s2,c]=state.rng;const t=2091639*s0+c*2.3283064365386963e-10;s0=s1;s1=s2;c=Math.floor(t);s2=t-c;state.rng=[s0,s1,s2,c];return Math.floor(s2*4294967296)%n;};
-const xpNeed = level => Math.floor((20+Math.pow(1.15,level))*60);
+const xpNeed = level => Math.floor((20+Math.pow(1.15,level))*60+0.5);
 function fresh(name,race,cls){const seed=Date.now();state={name,race,cls,level:1,xp:0,gold:12,hp:100,maxHp:100,stats:{STR:0,CON:0,DEX:0,INT:0,WIS:0,CHA:0},kills:0,quests:0,inventory:["Traveler's Rations"],equipment:{Weapon:"Sharp Rock",Armor:"-3 Burlap"},log:[],lastSeen:Date.now(),paused:false,rng:alea(seed)};for(const k of Object.keys(state.stats))state.stats[k]=3+rand(6)+rand(6)+rand(6);state.maxHp=state.hp=20+state.stats.CON*2;return state;}
 function log(message){state.log.unshift({message,time:new Date().toLocaleTimeString()});state.log=state.log.slice(0,35);}
 function save(){if(!state)return;state.lastSeen=Date.now();localStorage.setItem(KEY,JSON.stringify(state));}
