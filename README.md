@@ -23,6 +23,15 @@ the Python simulation or read/write the original `.pqw` format. The Python
 terminal edition remains the reference implementation for full game logic and
 native `.pqw` compatibility.
 
+## RPG / MMORPG systems portal
+
+The [Systems Codex](https://arkansasio.github.io/pq-cli2/systems.html) provides
+dedicated navigation and subpages for character progression, inventory,
+equipment, spells, quests, world regions, dungeons, raids, professions,
+guilds, parties, PvP, achievements, codex entries and settings. Its profile
+state is stored locally in the browser. Multiplayer-facing systems are
+currently local simulations and do not provide real-time online networking.
+
 ## Features
 
 - Faithful port of the game logic
