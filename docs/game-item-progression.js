@@ -10,15 +10,15 @@ function bonuses(x){
  const out={STR:0,CON:0,DEX:0,INT:0,WIS:0,damageReduction:0,attack:0,critical:0,healing:0};
  const gear=Object.values(x.equipment||{}).filter(n=>n&&n!=="—"&&n!=="-3 Burlap");
  for(const name of gear){
-  const a=x.itemAffixes?.[name];if(a){for(const [stat,amount] of Object.entries({STR:12,CON:12,DEX:12,INT:12,WIS:12})){const m=a.effect.match(new RegExp("(?:\\\\+|^)"+amount+" "+stat+"\\\\b"));if(m)out[stat]+=amount;}const pct=a.effect.match(/\\+(\\d+(?:\\.\\d+)?)%/);if(pct){if(/damage reduction/i.test(a.effect))out.damageReduction+=Number(pct[1]);if(/critical/i.test(a.effect))out.critical+=Number(pct[1]);if(/attack speed/i.test(a.effect))out.attack+=Number(pct[1]);}}
-  for(const rune of x.itemSockets?.[name]||[]){const data=window.PQ_WORLD_CONTENT?.runes.find(r=>r.name===rune);if(!data)continue;const m=data.effect.match(/\\+(\\d+) (STR|CON|DEX|INT|WIS)\\b/i);if(m)out[m[2].toUpperCase()]+=Number(m[1]);const p=data.effect.match(/\\+(\\d+)%/);if(p){if(/damage reduction/i.test(data.effect))out.damageReduction+=Number(p[1]);if(/healing/i.test(data.effect))out.healing+=Number(p[1]);if(/attack speed/i.test(data.effect))out.attack+=Number(p[1]);}}
+  const affix=x.itemAffixes?.[name];
+  if(affix){const stat=affix.effect.match(/\+(\d+)\s+(STR|CON|DEX|INT|WIS)\b/i);if(stat)out[stat[2].toUpperCase()]+=Number(stat[1]);const pct=affix.effect.match(/\+(\d+(?:\.\d+)?)%/);if(pct){if(/damage reduction/i.test(affix.effect))out.damageReduction+=Number(pct[1]);if(/critical/i.test(affix.effect))out.critical+=Number(pct[1]);if(/attack speed/i.test(affix.effect))out.attack+=Number(pct[1]);}}
+  for(const rune of x.itemSockets?.[name]||[]){const data=window.PQ_WORLD_CONTENT?.runes.find(r=>r.name===rune);if(!data)continue;const stat=data.effect.match(/\+(\d+)\s+(STR|CON|DEX|INT|WIS)\b/i);if(stat)out[stat[2].toUpperCase()]+=Number(stat[1]);const pct=data.effect.match(/\+(\d+)%/);if(pct){if(/damage reduction/i.test(data.effect))out.damageReduction+=Number(pct[1]);if(/healing/i.test(data.effect))out.healing+=Number(pct[1]);if(/attack speed/i.test(data.effect))out.attack+=Number(pct[1]);}}
  }
  for(const set of [...(window.PQ_WORLD_CONTENT?.weaponSets||[]),...(window.PQ_WORLD_CONTENT?.armorSets||[])]){
   const count=set.pieces.filter(n=>gear.includes(n)).length;if(count<2)continue;
-  const bonus=set.bonus;
-  for(const match of bonus.matchAll(/(\\d+) pieces?: \\+(\\d+) (STR|CON|DEX|INT|WIS)/g)){if(count>=Number(match[1]))out[match[3]]+=Number(match[2]);}
-  for(const match of bonus.matchAll(/(\\d+) pieces?: \\+(\\d+)% damage reduction/g)){if(count>=Number(match[1]))out.damageReduction+=Number(match[2]);}
-  for(const match of bonus.matchAll(/(\\d+) pieces?: \\+(\\d+)% critical chance/g)){if(count>=Number(match[1]))out.critical+=Number(match[2]);}
+  for(const m of set.bonus.matchAll(/(\d+) pieces?: \+(\d+) (STR|CON|DEX|INT|WIS)/g)){if(count>=Number(m[1]))out[m[3]]+=Number(m[2]);}
+  for(const m of set.bonus.matchAll(/(\d+) pieces?: \+(\d+)% damage reduction/g)){if(count>=Number(m[1]))out.damageReduction+=Number(m[2]);}
+  for(const m of set.bonus.matchAll(/(\d+) pieces?: \+(\d+)% critical chance/g)){if(count>=Number(m[1]))out.critical+=Number(m[2]);}
  }
  return out;
 }
