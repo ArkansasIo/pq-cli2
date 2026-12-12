@@ -22,7 +22,7 @@ else{const gain=6*state.level;const coins=2+rand(7)+state.level;state.gold+=coin
 if(state.kills>0&&state.kills%8===0){state.quests++;const reward=15+state.level*5;state.gold+=reward;addXP(20+state.level*5);log("Quest completed: Clear the road! Reward: "+reward+" gold.");}
 if(state.kills%12===0){log("The party reaches "+zones[Math.min(zones.length-1,Math.floor(state.level/2))]+".");}
 render();save();}
-function render(){if(!state)return;$("create").hidden=true;$("game").hidden=false;$("name").textContent=state.name;$("identity").textContent=state.race+" "+state.cls+" · "+(titles[Math.min(titles.length-1,Math.floor(state.level/4))]);$("level").textContent=state.level;$("title").textContent=titles[Math.min(titles.length-1,Math.floor(state.level/4))];$("zone").textContent=zones[Math.min(zones.length-1,Math.floor(state.level/2))];$("encounter").textContent=state.paused?"The adventure is paused. Resume when ready.": "Your hero travels onward, seeking fame and fortune."; $("status").textContent=state.paused?"PAUSED":"AUTOPLAY ACTIVE";$("pauseBtn").textContent=state.paused?"Resume":"Pause";
+function render(){if(!state)return;$("create").hidden=true;$("game").hidden=false;$("name").textContent=state.name;$("identity").textContent=state.race+" "+state.cls+" · "+(titles[Math.min(titles.length-1,Math.floor(state.level/4))]);$("level").textContent=state.level;$("topLevel").textContent=state.level;$("topGold").textContent=state.gold;$("bottomZone").textContent=zones[Math.min(zones.length-1,Math.floor(state.level/2))];$("bottomStatus").textContent=state.paused?"ADVENTURE PAUSED":"ADVENTURE ACTIVE";$("title").textContent=titles[Math.min(titles.length-1,Math.floor(state.level/4))];$("zone").textContent=zones[Math.min(zones.length-1,Math.floor(state.level/2))];$("encounter").textContent=state.paused?"The adventure is paused. Resume when ready.": "Your hero travels onward, seeking fame and fortune."; $("status").textContent=state.paused?"PAUSED":"AUTOPLAY ACTIVE";$("pauseBtn").textContent=state.paused?"Resume":"Pause";
 $("hpText").textContent=state.hp+" / "+state.maxHp;$("hpBar").style.width=(state.hp/state.maxHp*100)+"%";$("xpText").textContent=Math.floor(state.xp)+" / "+xpNeed(state.level)+" sec";$("xpBar").style.width=(state.xp/xpNeed(state.level)*100)+"%";
 $("stats").innerHTML=[["Kills",state.kills],["Gold",state.gold],["Quests",state.quests],["Seconds to level",Math.ceil(xpNeed(state.level)-state.xp)]].map(([k,v])=>'<div class="stat"><strong>'+v+'</strong><small>'+k+'</small></div>').join("");
 $("attributes").innerHTML=Object.entries(state.stats).map(([k,v])=>'<div class="attribute"><span>'+k+'</span><b>'+v+'</b></div>').join("");
@@ -48,6 +48,29 @@ document.addEventListener("fullscreenchange",()=>{const active=!!document.fullsc
 
 document.querySelectorAll("[data-zone]").forEach(node=>node.addEventListener("click",()=>{if(!state)return;const destination=node.dataset.zone;const idx=zones.indexOf(destination);if(idx>Math.min(zones.length-1,Math.floor(state.level/2))+1){log("That region is beyond your current exploration range.");render();return;}$("zone").textContent=destination;$("encounter").textContent="You travel toward "+destination+". The road awaits.";log("Travel destination selected: "+destination+".");save();}));
 document.querySelectorAll("[data-skill]").forEach(node=>node.addEventListener("click",()=>{if(!state)return;const skill=node.dataset.skill;if(skill==="Auto Battle"){state.paused=!state.paused;render();save();return;}if(state.paused){log("Resume the adventure before using abilities.");render();return;}if(skill==="Second Wind"){const heal=Math.ceil(state.maxHp*.3);state.hp=Math.min(state.maxHp,state.hp+heal);log("Second Wind restores "+heal+" health.");render();save();return;}if(skill==="Guard"){state.hp=Math.min(state.maxHp,state.hp+Math.ceil(state.maxHp*.08));log("You brace behind your guard, recovering a little health.");render();save();return;}log(skill+" unleashed!");encounter();}));
+
+const pageInfo={
+adventure:["THE FRONTIER","Adventure","Explore the realm, discover destinations and continue your journey."],
+character:["HERO PROFILE","Character","Review your attributes, combat statistics and current character profile."],
+equipment:["GEAR & LOADOUT","Equipment","Inspect the gear currently carried by your adventurer."],
+inventory:["PACK & MATERIALS","Inventory","Review collected items, supplies and rewards."],
+quest:["OBJECTIVES","Quests","Track your active objective and completed quest progress."],
+journal:["RECENT HISTORY","Chronicle","Review the latest events from your adventure."],
+settings:["GAME SYSTEM","Settings","Manage your local save, import or export your progress, or begin a new hero."]
+};
+function showPage(page){
+if(!pageInfo[page])page="adventure";
+document.querySelectorAll("[data-view]").forEach(panel=>panel.classList.toggle("is-visible",panel.dataset.view===page));
+document.querySelectorAll("[data-page]").forEach(button=>button.classList.toggle("active",button.dataset.page===page));
+const layout=document.querySelector(".layout");
+if(layout)layout.classList.toggle("single-view",page!=="adventure");
+$("pageEyebrow").textContent=pageInfo[page][0];
+$("pageTitle").textContent=pageInfo[page][1];
+$("pageDescription").textContent=pageInfo[page][2];
+}
+document.querySelectorAll("[data-page]").forEach(button=>button.addEventListener("click",()=>showPage(button.dataset.page)));
+
+showPage("adventure");
 window.addEventListener("beforeunload",save);
 load();
 })();
