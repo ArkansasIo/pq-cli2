@@ -1,0 +1,25 @@
+/* Local dungeon/raid challenge board, armory and rumour journal. */
+(()=>{"use strict";
+const d=window.PQ_WORLD_CONTENT,api=window.PQ_GAME_API;if(!d||!api)return;
+const $=id=>document.getElementById(id),s=()=>api.state;
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const card=(title,meta,desc,act="",label="")=>'<article class="system-card"><div><h3>'+esc(title)+'</h3><small>'+esc(meta)+'</small><p>'+esc(desc)+'</p></div>'+(act?'<button data-world-action="'+act+'" data-name="'+esc(title)+'">'+esc(label)+'</button>':'')+'</article>';
+function init(){const x=s();if(!x)return;x.worldDungeonClears||={};x.worldRaidClears||={};x.worldRumours||=[];x.worldLootClaims||=[];x.runes||=[];}
+function owned(n){return s().inventory.includes(n)||Object.values(s().equipment||{}).includes(n);}
+function render(){init();const x=s();if(!x)return;
+const dungeon=$("dungeonContent"),raid=$("raidContent"),armory=$("armoryContent"),rumours=$("rumoursContent");
+if(dungeon)dungeon.innerHTML='<p class="system-intro">Sixteen original instanced expeditions with level gates, named bosses, repeatable clear records and unique rewards. Solo challenge mode is simulated locally.</p>'+d.dungeons.map(v=>card(v.name,'Tier '+v.tier+' · Recommended level '+(v.tier*4)+' · Boss: '+v.boss,v.theme+' Reward: '+v.loot+'. Clears: '+(x.worldDungeonClears[v.name]||0),'world-dungeon',x.level<v.tier*4?'Locked':'Enter dungeon')).join("");
+if(raid)raid.innerHTML='<p class="system-intro">Eight raid dossiers with multi-boss progression and suggested group sizes. Local challenge mode simulates one champion run; it does not create online groups.</p>'+d.raids.map(v=>card(v.name,v.size+' · '+v.bosses.length+' bosses · Level '+v.level,v.theme+' Bosses: '+v.bosses.join(' → ')+'. Loot: '+v.loot+'. Clears: '+(x.worldRaidClears[v.name]||0),'world-raid',x.level<v.level?'Locked':'Attempt raid')).join("");
+if(armory){const groups=[["Weapon & armour catalogue",d.items.map(v=>card(v.name,v.rarity+' · '+v.slot+' · Item level '+v.level,v.desc+(owned(v.name)?" · Owned":" · Not owned"),"claim-item",owned(v.name)?"Owned":"Claim codex sample")).join("")],["Weapon sets",d.weaponSets.map(v=>card(v.name,v.pieces.join(" · "),v.bonus)).join("")],["Armour sets",d.armorSets.map(v=>card(v.name,v.pieces.join(" · "),v.bonus)).join("")],["Runes",d.runes.map(v=>card(v.name,v.rarity+' · '+v.slot,v.effect+(x.runes.includes(v.name)?" · Inscribed":" · Codex entry"),"inscribe-rune",x.runes.includes(v.name)?"Inscribed":"Inscription")).join("")]];armory.innerHTML='<p class="system-intro">Original equipment catalogue, themed sets and socketable rune effects. Codex samples can be claimed once; rune inscriptions are recorded as collection progress.</p>'+groups.map(([h,body])=>'<h3 class="catalog-heading">'+h+'</h3><div class="system-list">'+body+'</div>').join("");}
+if(rumours)rumours.innerHTML='<p class="system-intro">Rumours are clues gathered from travelers, ruins and regional events. Discover them to add leads to your chronicle.</p>'+d.rumours.map(v=>card(v.name,'Lead location: '+v.location+' · Suggested level '+v.level,v.clue+' '+v.lead,x.worldRumours.includes(v.id)?"":"discover-rumour",x.worldRumours.includes(v.id)?"Discovered":"Record rumour")).join("");
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-world-action]");if(!b)return;init();const x=s(),name=b.dataset.name,act=b.dataset.worldAction;
+if(act==="world-dungeon"){const v=d.dungeons.find(z=>z.name===name);if(!v||x.level<v.tier*4)return;const n=(x.worldDungeonClears[name]||0)+1;x.worldDungeonClears[name]=n;const gold=20+v.tier*9,xp=70+v.tier*30;api.grantGold(gold);api.grantXP(xp);api.addItem(v.loot);api.log("Expedition cleared: "+name+". Boss defeated: "+v.boss+". Loot: "+v.loot+".");}
+if(act==="world-raid"){const v=d.raids.find(z=>z.name===name);if(!v||x.level<v.level)return;x.worldRaidClears[name]=(x.worldRaidClears[name]||0)+1;const reward=v.loot+" Cache";api.grantGold(100+v.level*3);api.grantXP(250+v.level*12);api.addItem(reward);api.log("Raid dossier challenge completed: "+name+". Final boss: "+v.bosses[v.bosses.length-1]+". Reward: "+reward+".");}
+if(act==="claim-item"){const v=d.items.find(z=>z.name===name);if(!v||owned(name)||x.worldLootClaims.includes(name))return;x.worldLootClaims.push(name);api.addItem(name);api.log("Armory codex sample claimed: "+name+". This is a collection sample, not a boss drop.");}
+if(act==="inscribe-rune"){const v=d.runes.find(z=>z.name===name);if(!v||x.runes.includes(name))return;x.runes.push(name);api.log("Rune recorded in collection: "+name+". Effect reference: "+v.effect+".");}
+if(act==="discover-rumour"){const v=d.rumours.find(z=>z.name===name);if(!v||x.worldRumours.includes(v.id))return;x.worldRumours.push(v.id);api.log("Rumour recorded: "+v.name+". Lead: "+v.location+".");}
+api.refresh();render();
+});
+document.addEventListener("pq:render",render);render();
+})();
