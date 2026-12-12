@@ -224,3 +224,17 @@ Dungeon and raid challenge buttons award local simulated progression and catalog
 ### Loot affixes and item forge
 
 Combat loot can roll rarity-based affix descriptions. Equipped gear contributes a small defensive gear-power value to the local auto-battle simulation. The Armory forge supports ten enhancement ranks, salvaging spare inventory items into iron/arcane materials, and recording up to two rune sockets per equipped weapon. Dungeon and raid challenge rewards provide forge materials. Affix descriptions currently act as item modifiers in the catalog, while full attribute-sheet recalculation and individual rune combat effects remain future work.
+
+
+## Boss encounters and combat progression
+
+The browser edition now includes a local, turn-based boss encounter layer for its dungeon and raid boards:
+
+- Dungeon guardians use a two-phase encounter with a distinct empowered phase.
+- Raid dossiers advance through their listed boss roster, with an empowered final boss.
+- Attack, guard, tonic and retreat actions are available during an encounter.
+- Boss victories grant the expedition's listed reward, XP, gold and crafting materials, with a chance for a named trophy drop.
+- Weapon mastery advances by weapon family as attacks are made and increases boss damage at mastery thresholds.
+- Equipped affixes, socketed rune attributes and recognized armour/weapon set thresholds contribute to displayed attributes and combat mitigation.
+
+This remains a local single-player simulation. Raid group sizes are encounter-design reference values; there is no online party formation, server authority, shared world, matchmaking or synchronized multiplayer combat. Boss rewards and combat state are stored in the browser save.
