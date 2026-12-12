@@ -22,7 +22,7 @@ else{const gain=6*state.level;const coins=2+rand(7)+state.level;state.gold+=coin
 if(state.kills>0&&state.kills%8===0){state.quests++;const reward=15+state.level*5;state.gold+=reward;addXP(20+state.level*5);log("Quest completed: Clear the road! Reward: "+reward+" gold.");}
 if(state.kills%12===0){log("The party reaches "+zones[Math.min(zones.length-1,Math.floor(state.level/2))]+".");}
 render();save();}
-function render(){if(!state)return;$("create").hidden=true;$("game").hidden=false;$("name").textContent=state.name;$("identity").textContent=state.race+" "+state.cls+" · "+(titles[Math.min(titles.length-1,Math.floor(state.level/4))]);$("level").textContent=state.level;$("topLevel").textContent=state.level;$("topGold").textContent=state.gold;$("bottomZone").textContent=zones[Math.min(zones.length-1,Math.floor(state.level/2))];$("bottomStatus").textContent=state.paused?"ADVENTURE PAUSED":"ADVENTURE ACTIVE";$("title").textContent=titles[Math.min(titles.length-1,Math.floor(state.level/4))];$("zone").textContent=zones[Math.min(zones.length-1,Math.floor(state.level/2))];$("encounter").textContent=state.paused?"The adventure is paused. Resume when ready.": "Your hero travels onward, seeking fame and fortune."; $("status").textContent=state.paused?"PAUSED":"AUTOPLAY ACTIVE";$("pauseBtn").textContent=state.paused?"Resume":"Pause";
+function render(){if(!state)return;window.PQ_STATE=state;document.dispatchEvent(new Event("pq:render"));$("create").hidden=true;$("game").hidden=false;$("name").textContent=state.name;$("identity").textContent=state.race+" "+state.cls+" · "+(titles[Math.min(titles.length-1,Math.floor(state.level/4))]);$("level").textContent=state.level;$("topLevel").textContent=state.level;$("topGold").textContent=state.gold;$("bottomZone").textContent=zones[Math.min(zones.length-1,Math.floor(state.level/2))];$("bottomStatus").textContent=state.paused?"ADVENTURE PAUSED":"ADVENTURE ACTIVE";$("title").textContent=titles[Math.min(titles.length-1,Math.floor(state.level/4))];$("zone").textContent=zones[Math.min(zones.length-1,Math.floor(state.level/2))];$("encounter").textContent=state.paused?"The adventure is paused. Resume when ready.": "Your hero travels onward, seeking fame and fortune."; $("status").textContent=state.paused?"PAUSED":"AUTOPLAY ACTIVE";$("pauseBtn").textContent=state.paused?"Resume":"Pause";
 $("hpText").textContent=state.hp+" / "+state.maxHp;$("hpBar").style.width=(state.hp/state.maxHp*100)+"%";$("xpText").textContent=Math.floor(state.xp)+" / "+xpNeed(state.level)+" sec";$("xpBar").style.width=(state.xp/xpNeed(state.level)*100)+"%";
 $("stats").innerHTML=[["Kills",state.kills],["Gold",state.gold],["Quests",state.quests],["Seconds to level",Math.ceil(xpNeed(state.level)-state.xp)]].map(([k,v])=>'<div class="stat"><strong>'+v+'</strong><small>'+k+'</small></div>').join("");
 $("attributes").innerHTML=Object.entries(state.stats).map(([k,v])=>'<div class="attribute"><span>'+k+'</span><b>'+v+'</b></div>').join("");
@@ -51,6 +51,12 @@ document.querySelectorAll("[data-skill]").forEach(node=>node.addEventListener("c
 
 const pageInfo={
 adventure:["THE FRONTIER","Adventure","Explore the realm, discover destinations and continue your journey."],
+spellbook:["ARCANE KNOWLEDGE","Spellbook","Browse magical schools, learn spells and review abilities."],
+talents:["CHARACTER BUILD","Talents","Develop a specialization through persistent talent ranks."],
+professions:["CRAFTING & GATHERING","Professions","Train crafting and gathering disciplines."],
+dungeons:["PVE CHALLENGES","Dungeons","Choose a dungeon challenge and review its boss and rewards."],
+raids:["ENDGAME ENCOUNTERS","Raids","Explore raid wings, boss rosters and encounter dossiers."],
+world:["REALM ATLAS","World Atlas","Browse regions, biomes, recommended levels and threats."],
 character:["HERO PROFILE","Character","Review your attributes, combat statistics and current character profile."],
 equipment:["GEAR & LOADOUT","Equipment","Inspect the gear currently carried by your adventurer."],
 inventory:["PACK & MATERIALS","Inventory","Review collected items, supplies and rewards."],
@@ -70,7 +76,7 @@ $("pageDescription").textContent=pageInfo[page][2];
 }
 document.querySelectorAll("[data-page]").forEach(button=>button.addEventListener("click",()=>showPage(button.dataset.page)));
 
-showPage("adventure");
+window.PQ_STATE=state;showPage("adventure");
 window.addEventListener("beforeunload",save);
 load();
 })();
